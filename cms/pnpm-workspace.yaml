@@ -1,0 +1,17 @@
+allowBuilds:
+  "@swc/core": true
+  core-js-pure: true
+  esbuild: true
+
+onlyBuiltDependencies:
+  - "@swc/core"
+  - core-js-pure
+  - esbuild
+
+audit:
+  ignore:
+    # Temporary exception:
+    # Strapi 5.64.0 still uses vulnerable Zod 3 through koa-body and koa-session.
+    # A global Zod 4 override breaks koa-session.
+    # Revisit when upstream dependencies provide a compatible fix.
+    - GHSA-mrhx-c7xc-m3w5

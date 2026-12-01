@@ -1,0 +1,84 @@
+name: CMS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cms/**"
+      - ".github/workflows/cms.yaml"
+      - ".github/actions/setup-project/**"
+  pull_request:
+    paths:
+      - "cms/**"
+      - ".github/workflows/cms.yaml"
+      - ".github/actions/setup-project/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cms-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: ./cms
+
+jobs:
+  security:
+    name: Check security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup project
+        uses: ./.github/actions/setup-project
+        with:
+          working-directory: ./cms
+          node-version: ${{ vars.NODE_VERSION }}
+          package-json-file: ./cms/package.json
+          lockfile: ./cms/pnpm-lock.yaml
+
+      - name: Audit check
+        run: pnpm audit --audit-level=high
+
+  quality:
+    name: Check quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup project
+        uses: ./.github/actions/setup-project
+        with:
+          working-directory: ./cms
+          node-version: ${{ vars.NODE_VERSION }}
+          package-json-file: ./cms/package.json
+          lockfile: ./cms/pnpm-lock.yaml
+
+      - name: TypeScript check
+        run: pnpm run typecheck
+
+      - name: ESLint check
+        run: pnpm run lint:check
+
+      - name: Format check
+        run: pnpm run format:check
+
+  build:
+    name: Production build
+    needs: [security, quality]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup project
+        uses: ./.github/actions/setup-project
+        with:
+          working-directory: ./cms
+          node-version: ${{ vars.NODE_VERSION }}
+          package-json-file: ./cms/package.json
+          lockfile: ./cms/pnpm-lock.yaml
+
+      - name: Build application
+        run: pnpm run build

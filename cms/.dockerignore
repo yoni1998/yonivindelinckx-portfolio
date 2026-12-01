@@ -1,0 +1,10 @@
+node_modules
+.next
+.strapi
+dist
+build
+.git
+.env
+.env.*
+!.env.example
+.DS_Store

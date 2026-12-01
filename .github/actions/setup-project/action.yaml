@@ -1,0 +1,41 @@
+name: Setup Project
+description: Setup pnpm, node and install dependencies
+
+inputs:
+  working-directory:
+    description: web or cms
+    required: true
+
+  node-version:
+    description: Node.js version
+    required: true
+
+  package-json-file:
+    description: Path to package.json
+    required: false
+    default: "package.json"
+
+  lockfile:
+    description: Path to pnpm-lock.yaml
+    required: false
+    default: "pnpm-lock.yaml"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v5
+      with:
+        package_json_file: ${{ inputs.package-json-file }}
+
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: pnpm
+        cache-dependency-path: ${{ inputs.lockfile }}
+
+    - name: Install dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: pnpm install --frozen-lockfile

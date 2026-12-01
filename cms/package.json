@@ -1,0 +1,58 @@
+{
+  "name": "cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "seed:example": "node ./scripts/seed.js",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "typecheck": "tsc --noEmit",
+    "lint:check": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format:check": "prettier --check src",
+    "format:fix": "prettier --write src"
+  },
+  "dependencies": {
+    "@neon/config": "1.14.8",
+    "@neon/env": "2.1.11",
+    "@strapi/database": "5.64.0",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/strapi": "5.64.0",
+    "fs-extra": "10.0.0",
+    "mime-types": "2.1.27",
+    "pg": "8.20.0",
+    "react": "18.0.0",
+    "react-dom": "18.0.0",
+    "react-router-dom": "6.30.3",
+    "styled-components": "6.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22",
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "5",
+    "typescript-eslint": "8.74.0"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "197f1fc2-1ca1-4745-a190-01f2662de118",
+    "installId": "2bd3f6066492914bc76e57b0db6afe2b55d23add8055ef7d79625bd50bcfe6b8"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

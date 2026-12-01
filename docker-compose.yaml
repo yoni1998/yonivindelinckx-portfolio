@@ -1,0 +1,40 @@
+services:
+  frontend:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: portfolio-web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      NODE_ENV: development
+      STRAPI_URL: http://cms:1337
+      NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+    depends_on:
+      - cms
+
+  cms:
+    build:
+      context: ./cms
+      dockerfile: Dockerfile
+    container_name: portfolio-cms
+    ports:
+      - "127.0.0.1:1337:1337"
+    volumes:
+      - ./cms:/app
+      - cms_node_modules:/app/node_modules
+      - cms_public_uploads:/app/public/uploads
+    env_file:
+      - ./cms/.env
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 1337
+
+volumes:
+  frontend_node_modules:
+  cms_node_modules:
+  cms_public_uploads:
